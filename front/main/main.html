@@ -1,0 +1,226 @@
+<!-- main.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Sweets | Панель управления</title>
+  <link rel="stylesheet" href="main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="sweets-dashboard">
+    <!-- Sidebar -->
+    <nav class="sweets-sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="royal">Royal</span>
+          <span class="sweets">Sweets</span>
+        </div>
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <div class="user-details">
+            <div class="username" id="name">КЛИЕНТ</div>
+            <div class="user-status">
+              <span class="status-dot"></span>
+              АКТИВЕН
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-nav">
+        <div class="nav-item active">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">ГЛАВНАЯ</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">🍰</span>
+          <span class="nav-text">КАТАЛОГ</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">👨‍🍳</span>
+          <span class="nav-text">КОНДИТЕРЫ</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">📝</span>
+          <span class="nav-text">ЗАКАЗЫ</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout">
+          <span class="logout-text">ВЫЙТИ</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="sweets-main">
+      <!-- Header Stats -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🍰</div>
+          <div class="stat-data">
+            <div class="stat-value">156</div>
+            <div class="stat-label">ДЕСЕРТОВ</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-data">
+            <div class="stat-value">1.8K</div>
+            <div class="stat-label">КЛИЕНТОВ</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-data">
+            <div class="stat-value">4.9</div>
+            <div class="stat-label">РЕЙТИНГ</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🚚</div>
+          <div class="stat-data">
+            <div class="stat-value">45</div>
+            <div class="stat-label">ДОСТАВОК</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Кондитеры Section -->
+      <section class="section">
+        <div class="section-header">
+          <h2>НАШИ КОНДИТЕРЫ</h2>
+          <div class="section-controls">
+            <button class="control-btn">ВСЕ КОНДИТЕРЫ</button>
+          </div>
+        </div>
+        <div class="bakers-grid">
+          <div class="baker-card" onclick="showMaster('София')">
+            <div class="baker-avatar">С</div>
+            <div class="baker-info">
+              <h3>СОФИЯ</h3>
+              <div class="baker-stats">
+                <span class="stat">Торты</span>
+                <span class="stat">12 лет</span>
+              </div>
+            </div>
+            <div class="baker-status active"></div>
+          </div>
+          <div class="baker-card" onclick="showMaster('Анна')">
+            <div class="baker-avatar">А</div>
+            <div class="baker-info">
+              <h3>АННА</h3>
+              <div class="baker-stats">
+                <span class="stat">Десерты</span>
+                <span class="stat">8 лет</span>
+              </div>
+            </div>
+            <div class="baker-status active"></div>
+          </div>
+          <div class="baker-card" onclick="showMaster('Мария')">
+            <div class="baker-avatar">М</div>
+            <div class="baker-info">
+              <h3>МАРИЯ</h3>
+              <div class="baker-stats">
+                <span class="stat">Шоколад</span>
+                <span class="stat">10 лет</span>
+              </div>
+            </div>
+            <div class="baker-status busy"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Section -->
+      <section class="section">
+        <div class="section-header">
+          <h2>КАТАЛОГ ДЕСЕРТОВ</h2>
+          <div class="section-controls">
+            <div class="filter-select">
+              <select>
+                <option>ВСЕ КАТЕГОРИИ</option>
+                <option>ТОРТЫ</option>
+                <option>ПИРОЖНЫЕ</option>
+                <option>ШОКОЛАД</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="products" class="products-grid">
+          <div class="loading-panel">
+            <div class="loading-text">ЗАГРУЗКА КАТАЛОГА...</div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="sweets-footer">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>ROYAL SWEETS</h4>
+            <p>Кондитерская премиум-класса с 2015 года</p>
+          </div>
+          <div class="footer-section">
+            <h4>КОНТАКТЫ</h4>
+            <div class="network-stats">
+              <span>ТЕЛЕФОН: +7 (495) 123-45-67</span>
+              <span>EMAIL: INFO@ROYALSWEETS.RU</span>
+              <span>АДРЕС: УЛ. СЛАДКАЯ, 15</span>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>ВЕРСИЯ</h4>
+            <p>Royal Sweets v2.1.0</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="copyright">© 2024 ROYAL SWEETS. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</div>
+          <div class="footer-links">
+            <a href="#">УСЛОВИЯ</a>
+            <a href="#">КОНФИДЕНЦИАЛЬНОСТЬ</a>
+            <a href="#">ПОДДЕРЖКА</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>ИНФОРМАЦИЯ О ДЕСЕРТЕ</h3>
+        <span class="close" onclick="closeModal()">✕</span>
+      </div>
+      <div id="productInfo" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="masterModal" class="modal">
+    <div class="modal-content small">
+      <div class="modal-header">
+        <h3>ПРОФИЛЬ КОНДИТЕРА</h3>
+        <span class="close" onclick="closeModal()">✕</span>
+      </div>
+      <div id="masterInfo" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="main.js"></script><!-- Cart Modal -->
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>КОРЗИНА</h3>
+            <span class="close" onclick="closeModal()">✕</span>
+        </div>
+        <div id="cartInfo" class="modal-body"></div>
+    </div>
+</div>
+</body>
+</html>

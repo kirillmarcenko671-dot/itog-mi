@@ -1,0 +1,82 @@
+<!-- reg.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Sweets | Авторизация</title>
+  <link rel="stylesheet" href="mar.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="sweets-container">
+    <div class="sweets-header">
+      <div class="logo-elegant">
+        <span class="royal-text">Royal</span>
+        <span class="sweets-text">Sweets</span>
+      </div>
+      <div class="subtitle">КОНДИТЕРСКАЯ ПРЕМИУМ-КЛАССА</div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="panel-header">
+        <div class="panel-title">ДОБРО ПОЖАЛОВАТЬ</div>
+      </div>
+
+      <div class="panel-body">
+        <div class="mode-selector">
+          <button id="tabLogin" class="mode-btn active">
+            <span class="mode-icon">ВХОД</span>
+          </button>
+          <button id="tabRegister" class="mode-btn">
+            <span class="mode-icon">РЕГИСТРАЦИЯ</span>
+          </button>
+        </div>
+
+        <div class="input-field">
+          <div class="field-label">Имя пользователя:</div>
+          <input type="text" id="name" placeholder="Введите ваше имя" class="sweets-input hidden">
+        </div>
+
+        <div class="input-field">
+          <div class="field-label">Электронная почта:</div>
+          <input type="email" id="email" placeholder="example@royalsweets.ru" class="sweets-input">
+        </div>
+
+        <div class="input-field">
+          <div class="field-label">Пароль:</div>
+          <input type="password" id="password" placeholder="••••••••" class="sweets-input">
+        </div>
+
+        <button id="submitBtn" class="sweets-btn">
+          <span class="btn-text">ПРОДОЛЖИТЬ</span>
+        </button>
+
+        <div class="status-display">
+          <div id="message" class="status success"></div>
+          <div id="error" class="status error"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sweets-footer">
+      <div class="footer-grid">
+        <div class="footer-item">
+          <span class="footer-label">ВЕРСИЯ</span>
+          <span class="footer-value">2.1.0</span>
+        </div>
+        <div class="footer-item">
+          <span class="footer-label">КЛИЕНТОВ</span>
+          <span class="footer-value">1,856</span>
+        </div>
+        <div class="footer-item">
+          <span class="footer-label">С 2015 ГОДА</span>
+          <span class="footer-value">9 лет</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="mar.js"></script>
+</body>
+</html>
